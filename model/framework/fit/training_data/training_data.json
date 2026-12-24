@@ -1,0 +1,138 @@
+{
+  "eos_id": "eos2srx",
+  "slug": "synomega",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "unreleased",
+  "caveat": "No output is fitted to per-molecule labels: all come from a retrosynthesis search at run time. The template classifier's reaction corpus is commercial and not distributed. SynOmega's MIT licence covers its code and weights, not the reaction data.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "synscore",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "bb_coverage",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "solved",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "u",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "min_steps",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "min_route_depth",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "num_routes",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "num_leaves",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "num_purchasable_leaves",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    },
+    {
+      "name": "expansions",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Read from a retro-star search at run time; the search's template classifier was trained on a commercial reaction corpus that the authors do not distribute."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "synomega-reaction-corpus",
+      "status": "unreleased",
+      "dataset_role": "input-model",
+      "dataset": "Commercial atom-mapped reaction corpus behind the SynOmega simplify_v2 D-MPNN template classifier (33,651 templates)",
+      "reason_code": "commercial",
+      "reason": "Not distributed by the authors (SynOmega docs, 'On the training-data conventions'); only the trained classifier and the template list are released.",
+      "dataset_url": "https://github.com/zbc0315/synomega/releases/tag/assets-v1",
+      "evidence": "December 2026 record (caveat); release assets-v1 lists r20_center_simplify_v2-best.pt and label_to_template_smarts_r20_simplify_v2.json (checked 2026-12-23)",
+      "confidence": "high"
+    },
+    {
+      "name": "zinc-in-stock-keys",
+      "status": "pointer",
+      "dataset_role": "reference-set",
+      "dataset": "ZINC in-stock building-block keys (zinc_stock_keys.txt.gz), SynOmega assets-v1",
+      "reason_code": "in_checkpoints",
+      "reason": "The search treats these building blocks as purchasable; the file is stored with eosvc under model/checkpoints/.",
+      "dataset_url": "https://github.com/zbc0315/synomega/releases/tag/assets-v1",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "December 2026 record (caveat)",
+      "confidence": "high"
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "no data: unreleased",
+      "by": "GemmaTuron",
+      "date": "2026-12-01"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-01"
+    },
+    {
+      "gate": "licence",
+      "decision": "leave empty",
+      "by": "GemmaTuron",
+      "date": "2026-12-01"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-01"
+    },
+    {
+      "gate": "upload",
+      "decision": "yes",
+      "by": "GemmaTuron",
+      "date": "2026-12-01",
+      "note": "eosvc-models-public, 3 files"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 record (training_data.json with coverage table)",
+    "collected": "December 2026",
+    "converted": "2026-12-23"
+  }
+}
